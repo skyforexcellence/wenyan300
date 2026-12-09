@@ -33,6 +33,6 @@ export const CHAPTERS = GROUPS.flatMap(({ id, data }) => {
     category: data.category,
     title: `${data.category}・第${index + 1}冊`,
     start: index * 25 + 1,
-    items: entries.map(item => `${id}${item.id}`),
+    items: entries.map(item => item.id),
   }))
 })

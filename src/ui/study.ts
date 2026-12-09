@@ -99,7 +99,7 @@ export class StudyApp {
       const label = String(i + 1).padStart(2, '0')
       return `<button class="lesson-card" data-action="start-chapter" data-chapter="${i}"><span class="code">第 ${label} 冊</span><span class="lesson-count">${complete}/${c.items.length}</span><h3>${esc(c.title)}</h3><p>${esc(c.category)}・${c.items.length} 個字詞</p><span class="card-open">開始研讀 →</span></button>`
     }).join('')
-    return `${this.heading('選一類開始', '文言字詞研讀', `<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="搜尋 300 個字詞" value="${esc(this.query)}" aria-label="搜尋字詞"></label>`)}<div class="category-grid">${categoryCards}</div>${this.heading('TWELVE STUDY BOOKS', '選一冊開始研讀', '<span class="small-note">每冊 25 個字詞</span>')}<div class="lesson-grid">${chapterCards}</div><div class="word-index">${this.heading('快速查字', '詞條一覽')}<div class="word-chips">${WORDS.slice(0, 40).map(w => `<button data-action="show-word" data-word="${esc(w.id)}">${esc(w.term)}</button>`).join('')}<span>共 ${BANK_TOTAL} 筆，使用上方搜尋更多字詞</span></div></div>`
+    return `${this.heading('TWELVE STUDY BOOKS', '選一冊開始研讀', '<span class="small-note">12 個關卡・每關 25 題</span>')}<div class="lesson-grid">${chapterCards}</div><div class="word-index">${this.heading('字詞索引', '文言字詞研讀', `<label class="search"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="搜尋 300 個字詞" value="${esc(this.query)}" aria-label="搜尋字詞"></label>`)}<div class="category-grid">${categoryCards}</div>${this.heading('快速查字', '詞條一覽')}<div class="word-chips">${WORDS.slice(0, 40).map(w => `<button data-action="show-word" data-word="${esc(w.id)}">${esc(w.term)}</button>`).join('')}<span>共 ${BANK_TOTAL} 筆，使用上方搜尋更多字詞</span></div></div>`
   }
   private wordCard(w: WordEntry, i: number): string {
     return `<button class="word-card" data-action="show-word" data-word="${esc(w.id)}"><span class="code">${esc(w.category)}</span><span class="word-number">${String(i + 1).padStart(2, '0')}</span><h3>${esc(w.term)}</h3><p>${esc(w.meaning)}</p><small>${esc(w.modern)}</small></button>`
@@ -130,7 +130,7 @@ export class StudyApp {
     if (action === 'start-all') { this.beginQuiz(WORDS, '自由研讀'); return }
     if (action === 'start-chapter') {
       const chapter = CHAPTERS[Number(el.dataset.chapter)]
-      if (chapter) this.beginQuiz(chapter.items.map(id => WORDS.find(w => w.id === id)).filter((w): w is WordEntry => !!w), chapter.title)
+      if (chapter) this.beginQuiz(chapter.items.map(id => WORDS.find(w => w.id === id)).filter((w): w is WordEntry => !!w), `第 ${String(Number(el.dataset.chapter) + 1).padStart(2, '0')} 關・${chapter.title}`, 25)
       return
     }
     if (action === 'start-wrong') {
@@ -174,9 +174,9 @@ export class StudyApp {
     if (next) { next.focus(); next.setSelectionRange(pos, pos) }
   }
 
-  private beginQuiz(source: WordEntry[], title: string): void {
+  private beginQuiz(source: WordEntry[], title: string, limit = 10): void {
     if (!source.length) return
-    this.quiz = { title, items: shuffle(source).slice(0, Math.min(10, source.length)), index: 0, choices: [], answered: false, isCorrect: false }
+    this.quiz = { title, items: shuffle(source).slice(0, Math.min(limit, source.length)), index: 0, choices: [], answered: false, isCorrect: false }
     this.prepareChoices()
     this.renderQuiz()
     this.modal.classList.add('is-open')
