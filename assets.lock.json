@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "groups": {
+    "models": {
+      "name": "Models",
+      "order": 10
+    }
+  },
+  "bundles": {},
+  "assets": {
+    "assets/models/academy_hall.glb": {
+      "path": "/manus-storage/public/game/sha256/9477331bdc304ea5f4f2c234ebf0fcaf94f65efdf1473c743a2281f36e581dda.glb",
+      "sha256": "sha256:9477331bdc304ea5f4f2c234ebf0fcaf94f65efdf1473c743a2281f36e581dda",
+      "size": 1260908,
+      "assetType": "model",
+      "groupId": "models"
+    }
+  }
+}
