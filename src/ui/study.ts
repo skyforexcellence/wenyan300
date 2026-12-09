@@ -40,18 +40,18 @@ export class StudyApp {
 
   private shell(): string {
     return `<div class="app-shell">
-      <header class="topbar"><a class="brand" href="#top" aria-label="文言三百書院首頁"><span class="seal">文</span><span>卓星書院</span></a>
+      <header class="topbar"><a class="brand" href="#top" aria-label="卓星書院修復記首頁"><span class="seal">文</span><span>卓星書院</span></a>
         <div class="resources" aria-label="書院資源"><span>木材 <b data-stat="wood">0</b></span><span>墨點 <b data-stat="ink">0</b></span><span>聲望 <b data-stat="fame">0</b></span></div>
         <span class="top-count"><b>${BANK_TOTAL}</b> 字詞</span>
       </header>
       <main id="top">
         <section class="hero">
-          <div class="hero-copy"><p class="eyebrow">中文・文言文研習</p><h1>文言三百<br><em>書院修復記</em></h1>
+          <div class="hero-copy"><p class="eyebrow">中文・文言文研習</p><h1>卓星書院<br><em>修復記</em></h1>
             <p class="hero-text">研讀常見文言字詞，答題累積資源，逐步修復書院。答錯的題目會收入重溫冊，隨時再練。</p>
             <div class="hero-actions"><button class="button button-primary" data-action="start-all">開始研讀 <span>→</span></button><button class="button button-quiet" data-action="tab-wrong">重溫錯題 <span data-wrong-count>0</span></button></div>
             <div class="progress-line"><div class="progress-label"><span>字詞研讀進度</span><b data-progress-label>0 / ${BANK_TOTAL}</b></div><div class="progress-track"><i data-progress-bar></i></div></div>
           </div>
-          <div class="scene-wrap"><canvas id="academy" aria-label="3D 書院修復場景"></canvas><div class="academy-loader"><span class="loader-seal">文</span><strong>文言三百・書院修復記</strong><div class="academy-progress"><i></i></div><small>書院場景載入中</small><button class="loader-retry" data-action="retry-model">重新載入場景</button></div><span class="scene-note">書院修復 <b data-repairs>0 / 5</b></span><div class="scene-caption"><span>山門未啟</span><small data-scene-caption>研讀字詞，逐步修復書院</small></div></div>
+          <div class="scene-wrap"><canvas id="academy" aria-label="3D 書院修復場景"></canvas><div class="academy-loader"><span class="loader-seal">文</span><strong>卓星書院修復記</strong><div class="academy-progress"><i></i></div><small>書院場景載入中</small><button class="loader-retry" data-action="retry-model">重新載入場景</button></div><span class="scene-note">書院修復 <b data-repairs>0 / 5</b></span><div class="scene-caption"><span>山門未啟</span><small data-scene-caption>研讀字詞，逐步修復書院</small></div></div>
         </section>
         <nav class="tabs" aria-label="學習內容"><button class="tab" data-action="tab-lessons">篇章研讀</button><button class="tab" data-action="tab-repairs">修復書院</button><button class="tab" data-action="tab-wrong">錯題重溫 <span data-wrong-tab>0</span></button></nav>
         <section id="view" class="content-grid" aria-live="polite"></section>

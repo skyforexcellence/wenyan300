@@ -3,7 +3,7 @@ import { AcademyScene } from './game/academy'
 import { StudyApp } from './ui/study'
 
 document.documentElement.lang = 'zh-Hant'
-document.title = '文言三百・書院修復記'
+document.title = '卓星書院修復記'
 
 const root = document.querySelector<HTMLElement>('#ui')
 if (!root) throw new Error('找不到書院介面容器。')
